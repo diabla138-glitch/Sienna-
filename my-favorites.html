@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Favorite Things! 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink:    #FF6EB4;
+      --purple:  #B96FE3;
+      --yellow:  #FFD93D;
+      --mint:    #4ECDC4;
+      --coral:   #FF6B6B;
+      --sky:     #74C0FC;
+      --bg:      #FFF8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Floating background dots ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, var(--pink) 2px, transparent 2px),
+        radial-gradient(circle, var(--purple) 2px, transparent 2px),
+        radial-gradient(circle, var(--yellow) 2px, transparent 2px),
+        radial-gradient(circle, var(--mint) 2px, transparent 2px);
+      background-size: 80px 80px, 120px 120px, 90px 90px, 110px 110px;
+      background-position: 0 0, 40px 40px, 20px 60px, 60px 20px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--sky) 100%);
+      clip-path: ellipse(110% 100% at 50% 0%);
+      padding-bottom: 70px;
+    }
+
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      color: #fff;
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+      letter-spacing: 1px;
+      animation: bounce 1s ease infinite alternate;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.92);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .stars {
+      font-size: 2rem;
+      margin-top: 8px;
+      animation: spin 6s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-8px); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── Main grid ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: -30px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 30px 26px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 3px solid transparent;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) rotate(-0.5deg);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+    }
+
+    .card:nth-child(1) { border-color: var(--coral);  animation-delay: 0.1s; }
+    .card:nth-child(2) { border-color: var(--purple);  animation-delay: 0.2s; }
+    .card:nth-child(3) { border-color: var(--yellow);  animation-delay: 0.3s; }
+    .card:nth-child(4) { border-color: var(--mint);   animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card header strip */
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #eee;
+    }
+
+    .card-icon {
+      font-size: 2.6rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card:nth-child(1) .card-icon { background: #FFE8E8; }
+    .card:nth-child(2) .card-icon { background: #F0E5FF; }
+    .card:nth-child(3) .card-icon { background: #FFF7D6; }
+    .card:nth-child(4) .card-icon { background: #E0FAF8; }
+
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.7rem;
+      color: #333;
+    }
+
+    .card:nth-child(1) .card-title { color: var(--coral); }
+    .card:nth-child(2) .card-title { color: var(--purple); }
+    .card:nth-child(3) .card-title { color: #D4A500; }
+    .card:nth-child(4) .card-title { color: var(--mint); }
+
+    /* Favourite list items */
+    .fav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fav-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #555;
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 10px 14px;
+      transition: background 0.2s;
+    }
+
+    .fav-list li:hover { background: #fdeef8; }
+
+    .fav-list li span.num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .card:nth-child(1) .num { background: var(--coral); }
+    .card:nth-child(2) .num { background: var(--purple); }
+    .card:nth-child(3) .num { background: var(--yellow); color: #333; }
+    .card:nth-child(4) .num { background: var(--mint); }
+
+    /* Edit hint */
+    .edit-hint {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: #aaa;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 20px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: var(--purple);
+      background: linear-gradient(135deg, #fff0fa, #f0e8ff);
+      border-top: 3px dashed var(--pink);
+    }
+
+    footer span { animation: bounce 1.4s ease infinite alternate; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✨ My Favorite Things! ✨</h1>
+    <p>A website all about the things I love 💖</p>
+    <div class="stars">🌟</div>
+  </header>
+
+  <main>
+
+    <!-- ANIMALS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🐾</div>
+        <h2 class="card-title">Favorite Animals</h2>
+      </div>
+      <ul class="fav-list">
+        <li><span class="num">1</span> 🐬 Dolphins</li>
+        <li><span class="num">2</span> 🦋 Butterflies</li>
+        <li><span class="num">3</span> 🐼 Pandas</li>
+        <li><span class="num">4</span> 🦄 Unicorns</li>
+        <li><span class="num">5</span> 🐕 Puppies</li>
+      </ul>
+      <p class="edit-hint">✏️ Change these to YOUR favorites!</p>
+    </div>
+
+    <!-- MOVIES -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎬</div>
+        <h2 class="card-title">Favorite Movies</h2>
+      </div>
+      <ul class="fav-list">
+        <li><span class="num">1</span> 🧊 Frozen</li>
+        <li><span class="num">2</span> 🦁 The Lion King</li>
+        <li><span class="num">3</span> 🕷️ Spider-Man</li>
+        <li><span class="num">4</span> 🧚 Encanto</li>
+        <li><span class="num">5</span> 🐠 Finding Nemo</li>
+      </ul>
+      <p class="edit-hint">✏️ Change these to YOUR favorites!</p>
+    </div>
+
+    <!-- FOOD -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🍕</div>
+        <h2 class="card-title">Favorite Foods</h2>
+      </div>
+      <ul class="fav-list">
+        <li><span class="num">1</span> 🍕 Pizza</li>
+        <li><span class="num">2</span> 🍦 Ice Cream</li>
+        <li><span class="num">3</span> 🥞 Pancakes</li>
+        <li><span class="num">4</span> 🍓 Strawberries</li>
+        <li><span class="num">5</span> 🍪 Cookies</li>
+      </ul>
+      <p class="edit-hint">✏️ Change these to YOUR favorites!</p>
+    </div>
+
+    <!-- PLACES -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🗺️</div>
+        <h2 class="card-title">Favorite Places</h2>
+      </div>
+      <ul class="fav-list">
+        <li><span class="num">1</span> 🏖️ The Beach</li>
+        <li><span class="num">2</span> 🎢 Amusement Parks</li>
+        <li><span class="num">3</span> 📚 The Library</li>
+        <li><span class="num">4</span> 🏔️ The Mountains</li>
+        <li><span class="num">5</span> 🌸 Flower Gardens</li>
+      </ul>
+      <p class="edit-hint">✏️ Change these to YOUR favorites!</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>💖</span> Made with love by ME! <span>🌈</span>
+  </footer>
+
+</body>
+</html>
